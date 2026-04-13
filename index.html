@@ -1,36 +1,61 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My GitHub Pages Site</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      background: #f7f7f7;
-      color: #222;
-    }
-    main {
-      text-align: center;
-      padding: 2rem;
-    }
-    h1 {
-      margin-bottom: 0.5rem;
-    }
-    p {
-      margin: 0;
-      color: #555;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Hello, world.</h1>
-    <p>This site is live on GitHub Pages.</p>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EM43 Demo</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <h1>EM43 Demo</h1>
+
+    <div id="ctrl">
+      <label>task <select id="task-select" name="task"></select></label>
+      <label>run <select id="run-select" name="run"></select></label>
+      <label>input <input id="input-value" name="input" type="number" min="0" step="1" value="35"></label>
+      <label>zoom <input id="zoom" type="range" min="4" max="24" value="10"></label>
+      <button id="run-button" type="button" class="btn">run</button>
+    </div>
+
+    <div id="status">ready</div>
+    <div id="wrap"><canvas id="cv"></canvas></div>
+    <pre id="out"></pre>
+    <div id="tooltip"></div>
+
+    <details id="genome-panel">
+      <summary>genome</summary>
+      <div class="genome-grid">
+        <div>
+          <div class="block-title">program</div>
+          <pre id="program-view"></pre>
+        </div>
+        <div>
+          <div class="block-title">rule</div>
+          <pre id="rule-view"></pre>
+        </div>
+      </div>
+    </details>
+
+    <details id="instructions-panel" open>
+      <summary>instructions</summary>
+      <div class="instructions">
+        <p>Select a task and a learned run, choose a nonnegative input, then press <code>run</code>.</p>
+        <p>The plot shows the EM43 inference trajectory as a space-time diagram.</p>
+        <ul>
+          <li>x-axis: tape position measured from the encoding start</li>
+          <li>y-axis: computation time</li>
+          <li>black: generic active cell</li>
+          <li>red: input/output marker</li>
+          <li>blue: control cells</li>
+          <li>green line: encoding start</li>
+        </ul>
+        <p>The input is encoded by placing a red marker at position <code>x</code> relative to the encoding start. The automaton then evolves by synchronous radius-1 updates on a one-dimensional tape. During inference, the tape extends to the right when activity approaches the boundary.</p>
+        <p>The computation halts when blue cells occupy at least half of the nonblank cells. The output is decoded as the position of the rightmost red cell relative to the encoding start.</p>
+        <p>Each run is a different learned machine, defined by its own program and rule table. Different runs for the same task may solve the task through different space-time dynamics.</p>
+      </div>
+    </details>
+
+    <script src="./em43_genomes.js"></script>
+    <script src="./app.js"></script>
+  </body>
 </html>
