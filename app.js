@@ -14,6 +14,13 @@ const CONFIG = {
 };
 
 const COLORS = ["#ffffff", "#000000", "#ff2222", "#1665c1"];
+const TASK_LABELS = {
+  mod2c: "x(1+x%2)",
+  mod4: "x%4",
+  rounddiv3: "round(x/3)",
+  plus1: "x+1",
+  x2: "2x",
+};
 
 const state = {
   genomes: [],
@@ -73,7 +80,7 @@ function populateTasks() {
   state.tasks.forEach((task) => {
     const option = document.createElement("option");
     option.value = task;
-    option.textContent = task;
+    option.textContent = TASK_LABELS[task] || task;
     el.task.appendChild(option);
   });
 }
@@ -330,7 +337,8 @@ function drawTrajectory() {
     }
   }
 
-  ctx.strokeStyle = "#e6e6e6";
+  ctx.strokeStyle = "#ececec";
+  ctx.lineWidth = 0.5;
   for (let x = 0; x <= W; x += 1) {
     const px = leftPad + x * cell;
     ctx.beginPath();
@@ -345,6 +353,7 @@ function drawTrajectory() {
     ctx.lineTo(leftPad + W * cell, py);
     ctx.stroke();
   }
+  ctx.lineWidth = 1;
 
   const originPx = leftPad + x0 * cell;
   ctx.strokeStyle = CONFIG.originColor;
@@ -371,7 +380,9 @@ function renderSelection() {
   el.input.value = String(input);
   el.program.textContent = JSON.stringify(genome.prog);
   el.rule.textContent = JSON.stringify(genome.rule);
-  el.out.textContent = `input      : ${input}`;
+  el.out.textContent =
+`task       : ${TASK_LABELS[genome.task] || genome.task}
+input      : ${input}`;
 }
 
 function syncSelection() {
@@ -462,7 +473,8 @@ el.runButton.addEventListener("click", async () => {
     drawTrajectory();
 
     el.out.textContent =
-`input      : ${result.x}
+`task       : ${TASK_LABELS[genome.task] || genome.task}
+input      : ${result.x}
 pred       : ${result.pred == null ? "NA" : result.pred}
 steps      : ${result.trajectory.length}
 width      : ${result.finalWidth}`;
