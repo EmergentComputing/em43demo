@@ -20,6 +20,7 @@ const TASK_LABELS = {
   rounddiv3: "round(x/3)",
   plus1: "x+1",
   x2: "2x",
+  sq: "x²",
 };
 
 const state = {
